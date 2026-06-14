@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Profit & Capital Gains Tax Estimator | FaidenceCrypto</title>
+    <meta name="description" content="Calculate your net cryptocurrency profit and capital gains taxes (short-term & long-term) adjusted for transaction fees and exchange deductions.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crypto: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Alert Bar -->
+    <div class="bg-slate-900 text-slate-400 text-xs py-2 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 bg-violet-500 rounded-full animate-pulse"></span>
+                <span>Real-Time Crypto Profit & Tax Calculation System</span>
+            </div>
+            <div class="flex gap-4">
+                <span>Updated for 2026 tax brackets</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-slate-950/80 backdrop-blur border-b border-slate-800 sticky top-0 z-50 py-4">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-slate-100">
+                <i data-lucide="coins" class="text-violet-500 w-6 h-6"></i>
+                <span>Faidence<span class="text-violet-500">Crypto</span></span>
+            </a>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+                <a href="index.html" class="text-slate-100 border-b-2 border-violet-500 pb-1">Estimator</a>
+                <a href="#rules-info" class="hover:text-slate-200">Tax Rules</a>
+                <a href="#about" class="hover:text-slate-200">How it Works</a>
+            </nav>
+            <a href="#calculator" class="bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition">
+                Estimate Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Top Ad Slot (Leaderboard) -->
+    <div class="max-w-4xl mx-auto w-full px-4 my-6">
+        <div class="border border-dashed border-slate-800 bg-slate-900/40 rounded-xl p-4 relative min-h-[90px] flex items-center justify-center text-center">
+            <span class="absolute top-1 left-3 text-[10px] uppercase font-bold text-slate-600 tracking-wider">Sponsored Advertisement</span>
+            <div class="flex flex-col md:flex-row md:items-center justify-between w-full gap-4 px-4">
+                <div class="text-left">
+                    <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded mr-2">AD</span>
+                    <strong class="text-sm text-slate-300">File your crypto taxes in 15 minutes with CoinLedger</strong>
+                    <p class="text-xs text-slate-500">Import exchanges, calculate gains, and file easily. Get 10% off.</p>
+                </div>
+                <a href="#" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition whitespace-nowrap">File Taxes</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 w-full flex-1 grid md:grid-cols-12 gap-8 my-4" id="calculator">
+        <!-- Input & Results column -->
+        <section class="md:col-span-8 flex flex-col gap-6">
+            <div class="text-left">
+                <h1 class="text-3xl font-extrabold text-slate-100 leading-tight">Crypto Profit & <br><span class="text-violet-500">Tax Gains Estimator</span></h1>
+                <p class="text-slate-400 mt-2 text-sm max-w-xl">Estimate your net capital gains, transaction fees, and tax liabilities for short-term and long-term crypto trades.</p>
+            </div>
+
+            <!-- Calculator Panel -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl grid md:grid-cols-2 gap-6">
+                <!-- Inputs -->
+                <div class="flex flex-col gap-5">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800 pb-2">1. Trade Details</h3>
+                    
+                    <!-- Buy Price -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase" for="input-buy">Buy Price per Coin ($)</label>
+                        <div class="flex bg-slate-950 border border-slate-800 rounded-lg overflow-hidden focus-within:border-violet-500 transition">
+                            <span class="bg-slate-900 border-r border-slate-800 text-slate-400 px-3 py-2 text-sm flex items-center font-medium">$</span>
+                            <input type="number" id="input-buy" value="30000" class="bg-transparent border-none outline-none w-full text-slate-100 px-3 py-2 text-lg font-bold" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Sell Price -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase" for="input-sell">Sell Price per Coin ($)</label>
+                        <div class="flex bg-slate-950 border border-slate-800 rounded-lg overflow-hidden focus-within:border-violet-500 transition">
+                            <span class="bg-slate-900 border-r border-slate-800 text-slate-400 px-3 py-2 text-sm flex items-center font-medium">$</span>
+                            <input type="number" id="input-sell" value="45000" class="bg-transparent border-none outline-none w-full text-slate-100 px-3 py-2 text-lg font-bold" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase" for="input-qty">Quantity Owned</label>
+                        <div class="flex bg-slate-950 border border-slate-800 rounded-lg overflow-hidden focus-within:border-violet-500 transition">
+                            <span class="bg-slate-900 border-r border-slate-800 text-slate-400 px-3 py-2 text-sm flex items-center font-medium"><i data-lucide="calculator" class="w-4 h-4"></i></span>
+                            <input type="number" id="input-qty" value="1.5" step="0.01" class="bg-transparent border-none outline-none w-full text-slate-100 px-3 py-2 text-lg font-bold" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Fees -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase" for="input-fees">Transaction / Gas Fees ($)</label>
+                        <div class="flex bg-slate-950 border border-slate-800 rounded-lg overflow-hidden focus-within:border-violet-500 transition">
+                            <span class="bg-slate-900 border-r border-slate-800 text-slate-400 px-3 py-2 text-sm flex items-center font-medium">$</span>
+                            <input type="number" id="input-fees" value="75" class="bg-transparent border-none outline-none w-full text-slate-100 px-3 py-2 text-lg font-bold" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Tax Setup & Results -->
+                <div class="flex flex-col justify-between gap-5">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-4">2. Tax Settings</h3>
+
+                        <!-- Holding Period -->
+                        <div class="mb-4">
+                            <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase" for="input-holding">Holding Period</label>
+                            <select id="input-holding" class="bg-slate-950 border border-slate-800 rounded-lg w-full text-slate-100 px-3 py-2 text-sm font-medium outline-none focus:border-violet-500 transition">
+                                <option value="short" selected>Short-Term (Less than 1 Year)</option>
+                                <option value="long">Long-Term (1 Year or More)</option>
+                            </select>
+                        </div>
+
+                        <!-- Income Tax Rate -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase" for="input-tax-rate">Estimated Tax Rate (%)</label>
+                            <div class="flex bg-slate-950 border border-slate-800 rounded-lg overflow-hidden focus-within:border-violet-500 transition">
+                                <input type="number" id="input-tax-rate" value="22" class="bg-transparent border-none outline-none w-full text-slate-100 px-3 py-2 text-lg font-bold" min="0" max="90">
+                                <span class="bg-slate-900 border-l border-slate-800 text-slate-400 px-3 py-2 text-sm flex items-center font-medium">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Results Box -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col gap-4 text-center">
+                        <div>
+                            <span class="text-xs uppercase font-bold text-slate-400 tracking-wider block">Net Income (After Tax & Fees)</span>
+                            <strong class="text-3xl md:text-4xl font-extrabold text-violet-400 mt-1 block" id="result-net">$0</strong>
+                        </div>
+
+                        <!-- Statistics Breakdown -->
+                        <div class="text-left flex flex-col gap-2.5 mt-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                            <div class="flex justify-between">
+                                <span>Gross Profit:</span>
+                                <span id="stat-gross" class="text-slate-200 font-bold">$0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Total Fees:</span>
+                                <span id="stat-fees" class="text-slate-200 font-bold">$0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Capital Gains Tax:</span>
+                                <span id="stat-tax" class="text-red-400 font-bold">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Rules -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6" id="rules-info">
+                <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+                    <i data-lucide="info" class="text-violet-500"></i>
+                    <span>Short-term vs Long-term Capital Gains</span>
+                </h2>
+                <div class="grid md:grid-cols-2 gap-4 mt-4 text-xs text-slate-400 leading-relaxed">
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                        <strong class="text-violet-400 text-sm block mb-1">Short-Term Gains</strong>
+                        Assets held for less than 12 months are taxed at your ordinary federal income tax rate (ranging from 10% to 37%).
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                        <strong class="text-violet-400 text-sm block mb-1">Long-Term Gains</strong>
+                        Assets held for 12 months or more qualify for preferential rates (0%, 15%, or 20%) depending on your taxable income bracket.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sidebar / Ads & Guide -->
+        <aside class="md:col-span-4 flex flex-col gap-6">
+            <!-- Sidebar Square Ad Slot -->
+            <div class="border border-dashed border-slate-800 bg-slate-900/40 rounded-xl p-5 relative min-h-[250px] flex flex-col items-center justify-center text-center">
+                <span class="absolute top-1 left-3 text-[10px] uppercase font-bold text-slate-600 tracking-wider">Sponsored Finance Offer</span>
+                <i data-lucide="badge-dollar-sign" class="text-violet-500 w-12 h-12 mb-3"></i>
+                <h4 class="text-sm font-bold text-slate-300">Crypto Lending & Savings Accounts</h4>
+                <p class="text-xs text-slate-500 mt-2 px-2">Earn up to 8.5% APY on stablecoins and crypto assets. High security yields.</p>
+                <a href="#" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg w-full mt-4 transition">Check Yield Rates</a>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-10 mt-12 text-slate-500 text-xs">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="flex items-center gap-2 text-sm font-bold text-slate-100">
+                    <i data-lucide="coins" class="text-violet-500"></i>
+                    <span>Faidence<span class="text-violet-500">Crypto</span></span>
+                </a>
+                <p class="leading-relaxed">FaidenceCrypto provides tools to help developers and investors calculate taxes and track digital asset profit distributions.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-slate-300 uppercase tracking-wider text-xxs mb-1">Tax Calculators</h4>
+                <a href="index.html" class="hover:text-slate-300">Crypto Profit & Tax Estimator</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-slate-300 uppercase tracking-wider text-xxs mb-1">Legal Policies</h4>
+                <a href="privacy.html" class="hover:text-slate-300">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-slate-300">Terms of Service</a>
+                <a href="license.html" class="hover:text-slate-300">License (MIT)</a>
+                <a href="disclaimer.html" class="hover:text-slate-300">Financial Disclaimer</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-slate-300 uppercase tracking-wider text-xxs mb-1">Disclaimer</h4>
+                <p class="leading-relaxed">Crypto taxation is complex. Values shown are estimates. Consult a certified public accountant (CPA) for actual tax filings.</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 border-t border-slate-900 text-center py-6 mt-8">
+            <p>&copy; 2026 FaidenceCrypto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // DOM Elements
+        const inputs = {
+            buy: document.getElementById('input-buy'),
+            sell: document.getElementById('input-sell'),
+            qty: document.getElementById('input-qty'),
+            fees: document.getElementById('input-fees'),
+            holding: document.getElementById('input-holding'),
+            taxRate: document.getElementById('input-tax-rate')
+        };
+
+        const stats = {
+            gross: document.getElementById('stat-gross'),
+            fees: document.getElementById('stat-fees'),
+            tax: document.getElementById('stat-tax'),
+            net: document.getElementById('result-net')
+        };
+
+        function calculateCrypto() {
+            const buy = parseFloat(inputs.buy.value) || 0;
+            const sell = parseFloat(inputs.sell.value) || 0;
+            const qty = parseFloat(inputs.qty.value) || 0;
+            const fees = parseFloat(inputs.fees.value) || 0;
+            const holding = inputs.holding.value;
+            const customTaxRate = parseFloat(inputs.taxRate.value) || 0;
+
+            const grossInvest = buy * qty;
+            const revenue = sell * qty;
+            const grossProfit = revenue - grossInvest;
+            const netProfitBeforeTax = grossProfit - fees;
+
+            // Automatically set standard tax rate recommendation based on holding
+            if (holding === 'long' && inputs.taxRate.value === '22') {
+                inputs.taxRate.value = '15'; // typical default long term cap rate
+            } else if (holding === 'short' && inputs.taxRate.value === '15') {
+                inputs.taxRate.value = '22'; // typical default short term bracket
+            }
+
+            const currentTaxRate = parseFloat(inputs.taxRate.value) || 0;
+            
+            // Tax owed is only calculated on positive profits
+            const taxOwed = netProfitBeforeTax > 0 ? netProfitBeforeTax * (currentTaxRate / 100) : 0;
+            const netIncome = netProfitBeforeTax > 0 ? netProfitBeforeTax - taxOwed : netProfitBeforeTax;
+
+            // Update stats
+            stats.gross.textContent = grossProfit.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            stats.fees.textContent = fees.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            stats.tax.textContent = taxOwed.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            stats.net.textContent = netIncome.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            
+            if (netIncome < 0) {
+                stats.net.className = "text-3xl md:text-4xl font-extrabold text-red-500 mt-1 block";
+            } else {
+                stats.net.className = "text-3xl md:text-4xl font-extrabold text-emerald-400 mt-1 block";
+            }
+        }
+
+        // Add Listeners
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', calculateCrypto);
+        });
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Initial run
+        calculateCrypto();
+    </script>
+</body>
+</html>
